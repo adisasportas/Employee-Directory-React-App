@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useEmployees } from '../context/EmployeeContext';
 import '../CSS/HomePage.css';
 
 const HomePage = () => {
-    const { employees, addToFavorites, isFavorite, error } = useEmployees();
+    const { employees, addToFavorites, isFavorite, loading, error } = useEmployees();
+    const navigate = useNavigate();
     const [searchTerm, setSearchTerm] = useState('');
     const [filteredEmployees, setFilteredEmployees] = useState([]);
     const [companies, setCompanies] = useState([]);
@@ -44,10 +45,11 @@ const HomePage = () => {
           </datalist>
           <button onClick={() => handleSearch(searchTerm)} className="search-button">Search</button>
         </div>
+        {loading && <div>Loading employees...</div>}
         {error && <div className="error-message">{error}</div>}
         <ul className="employee-list">
-          {filteredEmployees.map((worker, index) => (
-            <li key={index} className="employee-item">
+          {filteredEmployees.map((worker) => (
+            <li key={worker.login.uuid} className="employee-item">
               <img src={worker.picture.thumbnail} alt={worker.name.first} className="employee-thumbnail" />
               <div className="employee-details">
                 <h5>{worker.name.first} {worker.name.last}</h5>
@@ -57,9 +59,7 @@ const HomePage = () => {
                 <button onClick={() => addToFavorites(worker)} className="favorite-button">
                   {isFavorite(worker.login.uuid) ? 'Unfavorite' : 'Save Favorite'}
                 </button>
-                <Link to={`/employee/${worker.login.uuid}`}>
-                  <button className="details-button">More Details</button>
-                </Link>
+                <button className="details-button" onClick={() => navigate(`/employee/${worker.login.uuid}`)}>More Details</button>
               </div>
             </li>
           ))}
@@ -68,4 +68,4 @@ const HomePage = () => {
     );
   }
   
-  export default HomePage;
+  export default HomePage;

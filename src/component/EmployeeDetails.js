@@ -5,9 +5,13 @@ import '../CSS/EmployeeDetails.css';
 
 const EmployeeDetails = () => {
     const { id } = useParams();
-    const { employees, favorites, addToFavorites, isFavorite } = useEmployees();
+    const { employees, favorites, addToFavorites, isFavorite, loading } = useEmployees();
     const employee = employees.find(emp => emp.login.uuid === id) || favorites.find(emp => emp.login.uuid === id);
   
+    if (!employee && loading) {
+      return <div>Loading...</div>;
+    }
+
     if (!employee) {
       return <div>Employee not found</div>;
     }
@@ -39,4 +43,4 @@ const EmployeeDetails = () => {
     );
   };
   
-  export default EmployeeDetails;
+  export default EmployeeDetails;
