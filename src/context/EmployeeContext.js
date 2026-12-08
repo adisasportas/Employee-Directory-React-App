@@ -1,5 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import { fetchEmployees } from '../api/api';
+import { fetchEmployees } from '../services/employeesApi';
 
 const EmployeeContext = createContext();
 
@@ -32,7 +32,7 @@ export const EmployeeProvider = ({ children }) => {
     const loadEmployees = async () => {
       try {
         const data = await fetchEmployees();
-        setEmployees((data || []).map(emp => ({ ...emp, company: companyFor(emp.login?.uuid) })));
+        setEmployees((data || []).map((emp) => ({ ...emp, company: companyFor(emp.login?.uuid) })));
       } catch (err) {
         setError('Failed to fetch employees.');
       } finally {
@@ -49,17 +49,19 @@ export const EmployeeProvider = ({ children }) => {
 
   // Toggles an employee in the favorites list
   const addToFavorites = (employee) => {
-    setFavorites(prev =>
-      prev.some(fav => fav.login.uuid === employee.login.uuid)
-        ? prev.filter(fav => fav.login.uuid !== employee.login.uuid)
+    setFavorites((prev) =>
+      prev.some((fav) => fav.login.uuid === employee.login.uuid)
+        ? prev.filter((fav) => fav.login.uuid !== employee.login.uuid)
         : [...prev, employee]
     );
   };
 
-  const isFavorite = (employeeId) => favorites.some(fav => fav.login.uuid === employeeId);
+  const isFavorite = (employeeId) => favorites.some((fav) => fav.login.uuid === employeeId);
 
   return (
-    <EmployeeContext.Provider value={{ employees, setEmployees, favorites, addToFavorites, isFavorite, loading, error }}>
+    <EmployeeContext.Provider
+      value={{ employees, setEmployees, favorites, addToFavorites, isFavorite, loading, error }}
+    >
       {children}
     </EmployeeContext.Provider>
   );
