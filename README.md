@@ -2,6 +2,10 @@
 
 A React-based employee directory application that allows users to browse employees, search by company, view detailed employee information, save favorites, and display employee locations on a map.
 
+**Live demo:** [emploeeeeeapp.netlify.app](https://emploeeeeeapp.netlify.app/)
+
+![Employee Directory](docs/screenshot.png)
+
 ## Features
 
 - Browse employee profiles
