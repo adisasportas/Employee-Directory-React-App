@@ -19,7 +19,7 @@ const employee = {
 
 beforeEach(() => {
   localStorage.clear();
-  global.fetch = jest.fn(() =>
+  global.fetch = vi.fn(() =>
     Promise.resolve({ ok: true, json: () => Promise.resolve({ results: [employee] }) })
   );
 });
